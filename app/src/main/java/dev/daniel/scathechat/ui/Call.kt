@@ -198,6 +198,13 @@ private fun CallScreen() {
         }
     }
     BackHandler { CallManager.minimized.value = true }
+    // Never let the screen time out while the call screen is up. Voice calls still go dark at your ear
+    // through the proximity sensor; this just stops the idle timeout from blanking a video call.
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
     Box(Modifier.fillMaxSize().background(C.Char).blockTouches()) {
         EmberBackground(Modifier.fillMaxSize(), intensity = 0.6f)
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
